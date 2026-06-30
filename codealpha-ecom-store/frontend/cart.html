@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - CodeAlpha Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Injected layouts -->
+  <div id="navbar-root"></div>
+  <div id="loader-root"></div>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <h1 style="font-size: 2rem; margin-bottom: 1.5rem;">Shopping Cart</h1>
+
+    <!-- Normal layout (if items are in cart) -->
+    <div class="cart-layout" id="cart-container-layout" style="display: none;">
+      
+      <!-- Items list -->
+      <div class="cart-items-panel" id="cart-items-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Pricing Summary -->
+      <div class="summary-panel">
+        <h2 class="summary-title">Order Summary</h2>
+        
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-summary-subtotal">₹0.00</span>
+        </div>
+
+        <div class="summary-row">
+          <span>GST (18%)</span>
+          <span id="cart-summary-gst">₹0.00</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery Charges</span>
+          <span id="cart-summary-delivery">₹0.00</span>
+        </div>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: -0.5rem; margin-bottom: 1rem;" id="delivery-info-text">Free delivery on orders above ₹1,000.00</p>
+
+        <div class="summary-row total">
+          <span>Grand Total</span>
+          <span id="cart-summary-total">₹0.00</span>
+        </div>
+
+        <button onclick="window.location.href='checkout.html'" class="btn btn-primary btn-checkout">Proceed to Checkout</button>
+      </div>
+
+    </div>
+
+    <!-- Empty Cart Layout -->
+    <div class="empty-cart-view" id="empty-cart-container" style="display: none;">
+      <span class="empty-cart-icon">🛒</span>
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Your Cart is Empty</h2>
+      <p class="empty-cart-text">Looks like you haven't added anything to your cart yet.</p>
+      <a href="products.html" class="btn btn-primary">Start Shopping</a>
+    </div>
+
+  </main>
+
+  <!-- Dynamic Footer root -->
+  <div id="footer-root"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

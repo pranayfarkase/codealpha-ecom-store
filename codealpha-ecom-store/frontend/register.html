@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - CodeAlpha Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Header root -->
+  <div id="navbar-root"></div>
+  <div id="loader-root"></div>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 2rem;">
+    <div class="form-card" style="max-width: 550px;">
+      <div class="form-header">
+        <h2 class="form-title">Create Account</h2>
+        <p class="form-subtitle">Register to start shopping and tracking your orders</p>
+      </div>
+
+      <form id="register-form">
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="name" class="form-label">Full Name</label>
+            <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="At least 6 chars" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Repeat password" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone" class="form-label">Phone Number</label>
+          <input type="tel" id="phone" class="form-control" placeholder="e.g. +1 555 123 4567" required>
+        </div>
+
+        <h3 class="checkout-section-title" style="margin-top: 1.5rem; font-size: 1rem; color: var(--text-secondary);">Default Shipping Address</h3>
+        
+        <div class="form-group">
+          <label for="street" class="form-label">Street Address</label>
+          <input type="text" id="street" class="form-control" placeholder="123 Main St, Apt 4B">
+        </div>
+
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label for="city" class="form-label">City</label>
+            <input type="text" id="city" class="form-control" placeholder="Gotham">
+          </div>
+          <div class="form-group">
+            <label for="state" class="form-label">State</label>
+            <input type="text" id="state" class="form-control" placeholder="NJ">
+          </div>
+          <div class="form-group">
+            <label for="pincode" class="form-label">Pincode</label>
+            <input type="text" id="pincode" class="form-control" placeholder="07001">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Register Now</button>
+      </form>
+
+      <div class="form-footer">
+        <p>Already have an account? <a href="login.html">Log in here</a></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dynamic Footer root -->
+  <div id="footer-root"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Products - CodeAlpha Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Injected layouts -->
+  <div id="navbar-root"></div>
+  <div id="loader-root"></div>
+
+  <main class="container">
+    <div class="catalog-layout">
+      
+      <!-- Filters Sidebar -->
+      <aside class="sidebar-filters">
+        <div class="filter-group">
+          <h3 class="filter-title">Search</h3>
+          <div class="search-box-filter">
+            <input type="text" id="filter-search" placeholder="Type here...">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-title">Categories</h3>
+          <div class="category-filters-list" id="filter-categories-list">
+            <div class="category-filter-item active" data-category="All">All Categories</div>
+            <div class="category-filter-item" data-category="Electronics">Electronics</div>
+            <div class="category-filter-item" data-category="Footwear">Footwear</div>
+            <div class="category-filter-item" data-category="Accessories">Accessories</div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-title">Price Range (₹)</h3>
+          <div class="price-range-inputs">
+            <input type="number" id="filter-min-price" class="price-input" placeholder="Min" min="0">
+            <span style="color: var(--text-secondary);">&ndash;</span>
+            <input type="number" id="filter-max-price" class="price-input" placeholder="Max" min="0">
+          </div>
+        </div>
+
+        <button id="btn-reset-filters" class="btn btn-secondary" style="width: 100%;">Reset Filters</button>
+      </aside>
+
+      <!-- Products Listing -->
+      <section>
+        <div class="catalog-header">
+          <div>
+            <h2 id="catalog-results-title" style="font-size: 1.5rem;">All Products</h2>
+            <p id="catalog-results-count" style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.15rem;">Showing 0 products</p>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <label for="sort-select" style="font-size: 0.9rem; color: var(--text-secondary);">Sort By:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="newest">Newest Arrivals</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Customer Rating</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="catalog-products-grid" class="products-grid">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Pagination -->
+        <div id="catalog-pagination" class="pagination-container">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Footer root -->
+  <div id="footer-root"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

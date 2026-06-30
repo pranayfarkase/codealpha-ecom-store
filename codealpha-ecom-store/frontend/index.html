@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeAlpha Store - Premium E-Commerce</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Injected layouts -->
+  <div id="navbar-root"></div>
+  <div id="loader-root"></div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-tag">Summer Collection 2026</span>
+      <h1 class="hero-title">Experience Premium Fashion & Technology</h1>
+      <p class="hero-subtitle">Discover curated collections, ultra-crisp audio, high-performance wear, and cutting-edge devices designed to elevate your everyday lifestyle.</p>
+      <div class="hero-cta">
+        <a href="products.html" class="btn btn-primary">Shop Catalog</a>
+        <a href="products.html?category=Electronics" class="btn btn-secondary">Explore Electronics</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section" style="background-color: rgba(255,255,255,0.01); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-subtitle font-sm">Explore our curated collections of items</p>
+        </div>
+      </div>
+      
+      <div class="categories-grid">
+        <div class="category-card" onclick="window.location.href='products.html?category=Electronics'">
+          <span class="category-icon">📱</span>
+          <h3 class="category-name">Electronics</h3>
+          <span class="category-count">Gadgets & Gear</span>
+        </div>
+        <div class="category-card" onclick="window.location.href='products.html?category=Footwear'">
+          <span class="category-icon">👟</span>
+          <h3 class="category-name">Footwear</h3>
+          <span class="category-count">Active & Casual</span>
+        </div>
+        <div class="category-card" onclick="window.location.href='products.html?category=Accessories'">
+          <span class="category-icon">🎒</span>
+          <h3 class="category-name">Accessories</h3>
+          <span class="category-count">Bags & Watches</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-subtitle">Top rated picks and bestsellers</p>
+        </div>
+        <a href="products.html?sortBy=rating-desc" class="section-link">View All &rarr;</a>
+      </div>
+      
+      <div id="featured-products-grid" class="products-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Products Section -->
+  <section class="section" style="background-color: rgba(255,255,255,0.01); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Latest Arrivals</h2>
+          <p class="section-subtitle">Freshly added to the catalog</p>
+        </div>
+        <a href="products.html?sortBy=newest" class="section-link">View All &rarr;</a>
+      </div>
+      
+      <div id="latest-products-grid" class="products-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Footer root -->
+  <div id="footer-root"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

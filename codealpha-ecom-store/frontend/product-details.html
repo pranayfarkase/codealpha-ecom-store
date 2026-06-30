@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - CodeAlpha Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Injected layouts -->
+  <div id="navbar-root"></div>
+  <div id="loader-root"></div>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <div class="details-layout" id="product-details-container">
+      
+      <!-- Gallery Column -->
+      <div class="details-gallery">
+        <div class="details-main-img-wrap">
+          <img id="detail-main-image" src="images/placeholder.png" alt="Loading..." class="details-main-img" onerror="this.src='images/placeholder.png'">
+        </div>
+        <div class="details-thumbs" id="detail-thumbnails-container">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Content Column -->
+      <div class="details-info">
+        <span class="details-brand" id="detail-brand">Loading Brand...</span>
+        <h1 class="details-title" id="detail-title">Loading Product Title...</h1>
+        
+        <div class="details-rating-row">
+          <span id="detail-rating-stars" class="star-icon">★★★★★</span>
+          <span id="detail-reviews-count">(0 Reviews)</span>
+        </div>
+
+        <div class="details-price-row">
+          <div>
+            <span style="font-size: 0.85rem; color: var(--text-secondary); display: block;">Price</span>
+            <span class="price-current" style="font-size: 2rem;" id="detail-price-current">₹0.00</span>
+          </div>
+          <div id="detail-discount-section" style="display: none;">
+            <span style="font-size: 0.75rem; text-decoration: line-through; color: var(--text-muted); display: block;" id="detail-price-original">₹0.00</span>
+            <span class="badge-discount" style="position: static;" id="detail-discount-percent">0% OFF</span>
+          </div>
+        </div>
+
+        <div class="details-stock" id="detail-stock-badge">
+          Availability: <span class="stock-in" id="detail-stock-text">In Stock</span>
+        </div>
+
+        <div class="form-group" style="max-width: 140px; margin-bottom: 2rem;">
+          <label for="detail-qty" class="form-label">Quantity</label>
+          <div class="cart-item-qty">
+            <button class="btn-qty" onclick="changeQty(-1)">&minus;</button>
+            <input type="number" id="detail-qty" value="1" min="1" readonly>
+            <button class="btn-qty" onclick="changeQty(1)">&plus;</button>
+          </div>
+        </div>
+
+        <div class="details-actions-row">
+          <button id="btn-add-to-cart" class="btn btn-secondary btn-lg">🛒 Add to Cart</button>
+          <button id="btn-buy-now" class="btn btn-primary btn-lg">⚡ Buy Now</button>
+        </div>
+
+        <div class="details-desc-box">
+          <h3 class="details-desc-title">Description</h3>
+          <p class="details-desc-text" id="detail-description">
+            Loading description...
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Related Products -->
+    <section class="section" style="margin-top: 4rem; border-top: 1px solid var(--border-color);">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" style="font-size: 1.5rem;">Related Products</h2>
+          <p class="section-subtitle">You might also like these collections</p>
+        </div>
+      </div>
+
+      <div id="related-products-grid" class="products-grid">
+        <!-- Loaded dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Dynamic Footer root -->
+  <div id="footer-root"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/details.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - CodeAlpha Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Injected layouts -->
+  <div id="navbar-root"></div>
+  <div id="loader-root"></div>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <div class="admin-layout">
+      
+      <div class="admin-header">
+        <h1 style="font-size: 2rem; margin-bottom: 0.25rem;">Admin Dashboard</h1>
+        <p style="color: var(--text-secondary);">Manage inventory, customer orders, and registered accounts</p>
+      </div>
+
+      <!-- Stats Cards Row -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div class="stat-icon-box">👥</div>
+          <div class="stat-info">
+            <h3>Total Users</h3>
+            <p id="stat-users">0</p>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="stat-icon-box">📦</div>
+          <div class="stat-info">
+            <h3>Total Products</h3>
+            <p id="stat-products">0</p>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="stat-icon-box">📋</div>
+          <div class="stat-info">
+            <h3>Total Orders</h3>
+            <p id="stat-orders">0</p>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="stat-icon-box">💰</div>
+          <div class="stat-info">
+            <h3>Revenue</h3>
+            <p id="stat-revenue">₹0.00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-panel="panel-products">Products Management</button>
+        <button class="admin-tab" data-panel="panel-orders">Orders Management</button>
+        <button class="admin-tab" data-panel="panel-users">Users Directory</button>
+      </div>
+
+      <!-- Panel 1: Products -->
+      <div class="admin-panel active" id="panel-products">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem;">All Products</h2>
+          <button class="btn btn-primary" id="btn-open-add-product">➕ Add New Product</button>
+        </div>
+
+        <div class="orders-table-wrapper">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Price (₹)</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-table-body">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel 2: Orders -->
+      <div class="admin-panel" id="panel-orders">
+        <h2 style="font-size: 1.3rem; margin-bottom: 1.5rem;">Customer Orders</h2>
+        
+        <div class="orders-table-wrapper">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-table-body">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel 3: Users -->
+      <div class="admin-panel" id="panel-users">
+        <h2 style="font-size: 1.3rem; margin-bottom: 1.5rem;">Registered Customers</h2>
+        
+        <div class="orders-table-wrapper">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Joined Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-table-body">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Modal: Add/Edit Product -->
+    <div class="modal-overlay" id="product-modal">
+      <div class="modal-content" style="max-width: 650px;">
+        <button class="modal-close-btn" id="product-modal-close-btn">&times;</button>
+        <h2 class="modal-title" id="product-modal-title">Add New Product</h2>
+        
+        <form id="product-form">
+          <input type="hidden" id="product-form-id">
+          
+          <div class="form-group">
+            <label for="product-title" class="form-label">Product Title</label>
+            <input type="text" id="product-title" class="form-control" placeholder="e.g. FitActive Sneakers" required>
+          </div>
+
+          <div class="form-group">
+            <label for="product-desc" class="form-label">Description</label>
+            <textarea id="product-desc" class="form-control" placeholder="Detailed description of the product..." rows="3" required></textarea>
+          </div>
+
+          <div class="form-row three-col">
+            <div class="form-group">
+              <label for="product-price" class="form-label">Price (₹)</label>
+              <input type="number" id="product-price" class="form-control" placeholder="999" required min="0">
+            </div>
+            <div class="form-group">
+              <label for="product-discount" class="form-label">Discount (%)</label>
+              <input type="number" id="product-discount" class="form-control" placeholder="0" min="0" max="100">
+            </div>
+            <div class="form-group">
+              <label for="product-stock" class="form-label">Stock Qty</label>
+              <input type="number" id="product-stock" class="form-control" placeholder="10" required min="0">
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="product-category" class="form-label">Category</label>
+              <select id="product-category" class="form-control" required>
+                <option value="Electronics">Electronics</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="product-brand" class="form-label">Brand</label>
+              <input type="text" id="product-brand" class="form-control" placeholder="e.g. FitActive" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="product-images" class="form-label">Upload Product Image</label>
+            <input type="file" id="product-images" class="form-control" accept="image/*">
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Or provide a manual image URL path (e.g. /uploads/sneaker.png) if not uploading a file:</p>
+            <input type="text" id="product-image-url" class="form-control" placeholder="/uploads/sneaker.png" style="margin-top: 0.25rem;">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; margin-top: 1.5rem;" id="product-form-submit-btn">Save Product</button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Dynamic Footer root -->
+  <div id="footer-root"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
